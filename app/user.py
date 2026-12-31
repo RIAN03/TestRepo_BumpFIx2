@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from fastapi import Depends, HTTPException, status, APIRouter
 from app.database import get_db
+from uuid import UUID
 
 router = APIRouter()
 
@@ -107,7 +108,7 @@ def update_user(
     status_code=status.HTTP_202_ACCEPTED,
     response_model=schemas.DeleteUserResponse,
 )
-def delete_user(userId: str, db: Session = Depends(get_db)):
+def delete_user(userId: UUID, db: Session = Depends(get_db)):
     try:
         user_query = db.query(models.User).filter(models.User.id == userId)
         user = user_query.first()
@@ -137,8 +138,7 @@ def get_users(
 ):
     skip = (page - 1) * limit
     # 1. Fails in 2.0: raw string without text()
-    total_count = db.execute("SELECT COUNT(*) FROM users").scalar()
-    # 2. Fails in 2.0: calls User.build_active_query() using select([cls])
+    total_count = db.execute(text("SELECT COUNT(*) FROM users")).scalar_one()    # 2. Fails in 2.0: calls User.build_active_query() using select([cls])
     stmt = models.User.build_active_query().where(models.User.first_name.contains(search)).limit(limit).offset(skip)
     users = db.execute(stmt).scalars().all()
 
