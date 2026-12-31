@@ -20,30 +20,17 @@ This project follows a clean architecture pattern, separating concerns to enhanc
 - SQLite
 - Uvicorn (for running the server)
 
-#### Poetry
+#### Install dependencies
 
-This project uses [Poetry](https://python-poetry.org/) for dependency management. 
-
-If you're not familiar with Poetry, please follow [these instructions](https://python-poetry.org/docs/#installation) to install it.
-
-Once you've installed Poetry, you can install the dependencies using the following command:
+The pinned dependencies in `requirements.txt` are the source of truth. Create and activate a virtual environment, then install them:
 
 ```shell
-$ poetry install
-```
-
-Then run the below command to activate the virtual environment.
-
-```shell
-$ poetry shell
-```
-
-#### Pip
-
-If you prefer using `pip`, you can create a virtual environment and then install the dependencies using the following command:
-
-```shell
-$ pip install -r requirements.txt
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ## How To Run the Server
@@ -114,9 +101,9 @@ To delete a user by ID, send a DELETE request to `http://localhost:8000/api/user
 ## How To Run the Unit Tests
 To run the Unit Tests, from the root of the repo run
 ```shell
-$ pytest 
+python -m pytest -q
 ```
 
-This will spin up a test database in SQLite `test_db.db`, run the tests and then tear down the database. 
+The tests use SQLite databases in the repository directory. The test data is rolled back after each test, but the database files are not removed automatically.
 
-You can use `pytest -v` for verbose output and `pytest -s` to disable output capture for better debugging.
+Use `python -m pytest -v` for verbose output or `python -m pytest -s` to disable output capture.
