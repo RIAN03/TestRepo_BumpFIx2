@@ -1,6 +1,5 @@
-from sqlalchemy import Column, Integer, String, create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import Column, Integer, String, create_engine, text
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 Base = declarative_base()
 
@@ -21,5 +20,5 @@ def get_session():
 
 
 def get_active_admins(session):
-    result = session.execute("SELECT name FROM users WHERE role = 'admin'")
+    result = session.execute(text("SELECT name FROM users WHERE role = 'admin'"))
     return [row[0] for row in result]
